@@ -6,7 +6,7 @@ WORKDIR /repo
 
 FROM base AS build
 COPY . .
-RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile --filter '@openminutes/web...' --filter '@openminutes/worker...' --filter '@openminutes/bot...'
+RUN pnpm install --frozen-lockfile --filter '@openminutes/web...' --filter '@openminutes/worker...' --filter '@openminutes/bot...'
 RUN pnpm --filter '@openminutes/web...' --filter '@openminutes/worker...' --filter '@openminutes/bot...' build
 RUN pnpm --filter @openminutes/web deploy --prod /out/web \
  && pnpm --filter @openminutes/worker deploy --prod /out/worker \
@@ -18,7 +18,6 @@ ENV NODE_ENV=production
 ENV OPENMINUTES_VERSION=${OPENMINUTES_VERSION}
 ENV OPENMINUTES_DATA_DIR=/data
 RUN mkdir /data && chown node:node /data
-VOLUME /data
 WORKDIR /app
 
 FROM runtime AS web
